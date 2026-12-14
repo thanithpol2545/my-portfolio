@@ -5,31 +5,22 @@ import { cubicBezier, motion, useScroll, useTransform, type MotionStyle, type Mo
 import { cn } from "@/lib/utils";
 
 const fadeEase = cubicBezier(0.3, 0.12, 0.26, 1);
-const minimumOpacity = 0.84;
+const minimumOpacity = 0.25;
 
 export function SectionFade({
   children,
   className,
-  initiallyVisible = false,
 }: {
   children: React.ReactNode;
   className?: string;
-  initiallyVisible?: boolean;
 }) {
   const section = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: entering } = useScroll({
+  const { scrollYProgress } = useScroll({
     target: section,
-    offset: ["start 0.98", "start 0.68"],
+    trackContentSize: true,
+    offset: ["start 1", "start 0.70"],
   });
-  const { scrollYProgress: leaving } = useScroll({
-    target: section,
-    offset: ["end 0.36", "end 0.07"],
-  });
-  const opacity = useTransform([entering, leaving], ([entry, exit]: number[]) => {
-    const fadeIn = initiallyVisible ? 1 : minimumOpacity + (1 - minimumOpacity) * fadeEase(entry);
-    const fadeOut = 1 - (1 - minimumOpacity) * fadeEase(exit);
-    return Math.min(fadeIn, fadeOut);
-  });
+  const opacity = useTransform(scrollYProgress, (entry) => entry === 0 ? 1 : minimumOpacity + (1 - minimumOpacity) * fadeEase(entry));
   const fadeStyle: MotionStyle & { "--section-opacity": MotionValue<number> } = {
     "--section-opacity": opacity,
   };

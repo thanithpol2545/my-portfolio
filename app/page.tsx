@@ -18,8 +18,9 @@ const projects: ProjectItem[] = [
     type: "Featured · 1st Runner Up · AIoT",
     desc: "1st Runner Up at the WellSense AIoT Hackathon (Super AI Engineer S6). A clip-on sensing module turns an ordinary cane or walker into a smart mobility monitor for gait rhythm, balance and weight-support biofeedback.",
     stack: ["Arduino Nano 33 BLE", "LSM9DS1 IMU", "Pressure Sensing", "BLE", "Next.js", "TypeScript", "Supabase"],
-    href: "https://github.com/thanithpol2545",
-    featured: true,
+    featured: "lead",
+    preview: "A clip-on sensor kit that measures gait, balance, and weight support during everyday cane or walker use.",
+    proof: "First runner-up at the WellSense AIoT Hackathon.",
     story: [
       { label: "Problem", text: "Make gait rhythm, balance, and weight support measurable during everyday cane or walker use." },
       { label: "System", text: "Clip-on sensing uses an Arduino Nano 33 BLE, an IMU, and pressure sensors. The project stack also includes Next.js and Supabase." },
@@ -32,18 +33,11 @@ const projects: ProjectItem[] = [
     ],
   },
   {
-    id: "hand-assessment-story",
-    title: "Hand Assessment AI",
-    evidence: { value: "21", label: "Hand landmarks tracked by the assessment" },
-    category: "AI & LLM",
-    type: "Computer Vision · Healthcare",
-    desc: "Video/webcam assessment for elderly rehabilitation. Tracks 21 hand landmarks, extracts speed/accuracy/quality features, compares left/right symmetry and estimates hand dominance and Learned Non-Use risk.",
-    stack: ["Python", "OpenCV", "MediaPipe", "NumPy", "SciPy", "scikit-learn", "Streamlit"],
-    href: "https://github.com/thanithpol2545/ai-vibe-coding-digital-aiding-4-aging-hackathon",
-  },
-  {
     id: "fahmai-story",
     title: "FahMai Enterprise Data Agent",
+    featured: "support",
+    preview: "A multimodal enterprise search agent for finding information across a large, mixed-format data lake.",
+    contribution: "Engineered agentic retrieval with OCR, hybrid ranking, and LLM guardrails.",
     evidence: { value: "67K+", label: "Files across a 4 GB data lake" },
     category: "AI & LLM",
     type: "Agentic RAG · Super AI S6",
@@ -54,6 +48,8 @@ const projects: ProjectItem[] = [
   {
     id: "support-ticket-triage-story",
     title: "Support Ticket Triage Agent",
+    featured: "support",
+    preview: "A Python CLI that turns Thai and English support conversations into routing decisions and draft replies backed by evidence.",
     category: "AI & LLM",
     type: "Bilingual AI Agent · Support Operations",
     desc: "A Python CLI that triages Thai and English support conversations. The agent retrieves customer history and knowledge-base evidence, then applies routing and escalation rules to produce a structured decision and draft reply.",
@@ -64,6 +60,38 @@ const projects: ProjectItem[] = [
       { href: "https://github.com/thanithpol2545/support-ticket-triage-agent/blob/main/docs/architecture.md", label: "System design" },
       { href: "https://github.com/thanithpol2545/support-ticket-triage-agent/blob/main/docs/evaluation-results.md", label: "Evaluation report" },
     ],
+  },
+  {
+    id: "super-ai-individual-hackathon-story",
+    ranks: [
+      ["Chest Disease Detection", "12th"],
+      ["Thai Call Center ASR", "62nd"],
+      ["Heart Disease Prediction", "11th"],
+      ["Sleep Stage Classification", "104th"],
+      ["Thai Math VQA", "29th"],
+    ],
+    title: "Super AI Engineering Season 6: Individual Hackathon",
+    category: "AI & LLM",
+    type: "Individual Hackathon · Applied Machine Learning",
+    preview: "Five individual challenges spanning medical imaging, Thai speech recognition, tabular prediction, wearable signals, and vision-language reasoning.",
+    desc: "The repository groups my solutions for chest X-ray classification, Thai call center transcription, heart disease prediction, sleep stage classification, and Thai math question answering from images.",
+    evidence: { value: "18 of 156", label: "Calculated overall rank across five challenges" },
+    story: [
+      { label: "Overall ranking", text: "I calculated my overall rank locally from the five Kaggle private leaderboards." },
+      { label: "Approach", text: "Used EfficientNet-B0 for chest X-rays, Whisper for call center audio, LightGBM and CatBoost for tabular prediction, LightGBM with signal features for sleep stages, and Qwen2.5-VL for Thai math." },
+    ],
+    stack: ["Python", "PyTorch", "LightGBM", "CatBoost", "Whisper", "Qwen2.5-VL"],
+    href: "https://github.com/thanithpol2545/super-ai-engineering-season-6-individual-hackathon",
+  },
+  {
+    id: "hand-assessment-story",
+    title: "Hand Assessment AI",
+    evidence: { value: "21", label: "Hand landmarks tracked by the assessment" },
+    category: "AI & LLM",
+    type: "Computer Vision · Healthcare",
+    desc: "Video/webcam assessment for elderly rehabilitation. Tracks 21 hand landmarks, extracts speed/accuracy/quality features, compares left/right symmetry and estimates hand dominance and Learned Non-Use risk.",
+    stack: ["Python", "OpenCV", "MediaPipe", "NumPy", "SciPy", "scikit-learn", "Streamlit"],
+    href: "https://github.com/thanithpol2545/ai-vibe-coding-digital-aiding-4-aging-hackathon",
   },
   {
     id: "solar-filament-story",
@@ -94,6 +122,7 @@ const projects: ProjectItem[] = [
     stack: ["Python", "Simulation", "Web", "Environmental Engineering"],
     href: "https://github.com/thanithpol2545/nitrification-dynamics-simulator",
     cover: { src: "nitrification.png", alt: "Nitrification simulator controls and results chart" },
+    proof: "Simulator controls and results chart in the case study.",
   },
   {
     id: "nan-flourish-story",
@@ -104,6 +133,7 @@ const projects: ProjectItem[] = [
     stack: ["Web", "Product Design", "Data", "Hackathon"],
     href: "https://sanae-nan.vercel.app",
     cover: { src: "nan-flourish.png", alt: "Nan Flourish web app" },
+    proof: "Live web app and interface screenshot.",
   },
   {
     id: "siam-hack-story",
@@ -114,6 +144,7 @@ const projects: ProjectItem[] = [
     stack: ["Google AI Studio", "Gemini", "Vite", "React"],
     href: "https://sanae-siam-hack-4-super-ai.vercel.app",
     cover: { src: "siam-hack.png", alt: "Siam Hack 4 Super AI web app" },
+    proof: "Live web app and interface screenshot.",
   },
   {
     id: "geoai-smart-farm-story",
@@ -209,13 +240,6 @@ const experiences = [
   },
 ];
 
-const wellSenseAward = {
-  badge: "1st Runner Up",
-  title: "WellSense AIoT Hackathon · Super AI S6",
-  sub: "Human Sensing for Wellness & E-Health Interaction",
-  img: "moonwalk-award.jpg",
-};
-
 const credentials = [
   {
     badge: "180 / 10,000+",
@@ -238,9 +262,7 @@ export default function Home() {
       <ScrollProgress />
       <Navbar />
 
-      <SectionFade initiallyVisible>
-        <HeroShowcase />
-      </SectionFade>
+      <HeroShowcase projectCount={projects.length} />
 
       <ProjectsSection projects={projects} />
 
@@ -339,40 +361,23 @@ export default function Home() {
       </section>
 
       <section id="recognition" aria-labelledby="recognition-heading" className="scroll-mt-16 border-b border-[var(--border)]">
-        <SectionFade className="editorial-shell editorial-space">
-          <div className="mb-8 lg:mb-12">
-            <p className="mb-3 text-sm font-semibold text-zinc-600">Recognition</p>
+        <SectionFade className="editorial-shell editorial-space editorial-compact-space">
+          <div className="mb-7 lg:mb-9">
             <h2 id="recognition-heading" className="editorial-heading max-w-5xl">Awards and credentials.</h2>
           </div>
-          <div className="editorial-recognition-layout">
-            <figure className="editorial-about-photo">
-              <a href={`/${wellSenseAward.img}`} target="_blank" rel="noreferrer" className="group relative block aspect-[16/10]" aria-label="Open full WellSense award photo">
-                <Image
-                  src={`/${wellSenseAward.img}`}
-                  alt="Moon Walk team receiving the WellSense AIoT Hackathon award"
-                  fill
-                  sizes="(min-width: 1280px) 660px, (min-width: 900px) 53vw, 90vw"
-                  className="object-cover object-[50%_42%]"
-                />
-                <span className="absolute right-3 top-3 grid size-10 place-items-center rounded-md bg-white text-zinc-950 shadow-sm group-hover:bg-zinc-100"><ArrowUpRight size={17} aria-hidden="true" /></span>
-              </a>
-              <figcaption className="px-4 py-4 sm:px-6 sm:py-5">
-                <p className="editorial-subheading">{wellSenseAward.badge}</p>
-                <p className="mt-2 text-sm font-semibold">{wellSenseAward.title}</p>
-                <p className="mt-1 text-xs text-zinc-600 sm:text-sm">{wellSenseAward.sub}</p>
-              </figcaption>
-            </figure>
-            <ul className="min-w-0 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+          <CompetitionHighlights />
+          <div className="mt-10 sm:mt-14">
+            <h3 className="mb-3 text-xl font-bold tracking-tight sm:text-2xl">Training and professional credentials</h3>
+            <ul className="grid min-w-0 divide-y divide-[var(--border)] border-y border-[var(--border)] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
               {credentials.map(({ badge, title, sub }) => (
-                <li key={badge} className="py-4 sm:py-5">
+                <li key={badge} className="min-w-0 py-4 sm:py-5 sm:pr-5 sm:nth-2:pl-6">
                   <p className="editorial-subheading">{badge}</p>
-                  <h3 className="mt-2 text-base font-bold sm:text-lg">{title}</h3>
+                  <h4 className="mt-2 text-base font-bold sm:text-lg">{title}</h4>
                   <p className="mt-1 text-sm text-zinc-600">{sub}</p>
                 </li>
               ))}
             </ul>
           </div>
-          <CompetitionHighlights />
         </SectionFade>
       </section>
 

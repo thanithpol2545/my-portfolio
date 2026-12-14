@@ -23,8 +23,19 @@ export function PhotoViewer({
 
   useEffect(() => {
     const element = dialog.current;
-    if (isOpen && element && !element.open) element.showModal();
-  }, [isOpen]);
+    if (!isOpen || !element || element.open) return;
+    const origin = document.activeElement?.getBoundingClientRect();
+    element.showModal();
+    if (reduceMotion || !origin?.width) return;
+    const box = element.getBoundingClientRect();
+    const dx = origin.left + origin.width / 2 - box.left - box.width / 2;
+    const dy = origin.top + origin.height / 2 - box.top - box.height / 2;
+    const scale = Math.max(.2, Math.min(origin.width / box.width, origin.height / box.height));
+    element.animate([
+      { transform: "translate(" + dx + "px," + dy + "px) scale(" + scale + ")", opacity: .35 },
+      { transform: "none", opacity: 1 },
+    ], { duration: 380, easing: "cubic-bezier(.22,1,.36,1)" });
+  }, [isOpen, reduceMotion]);
 
   function step(direction: number) {
     if (selected === null) return;

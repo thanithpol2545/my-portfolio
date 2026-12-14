@@ -34,4 +34,18 @@ export const portfolioPhotos = [
     caption: "Taking a breather between builds and competitions.",
     position: "50% 36%",
   },
+  {
+    src: "/credentials/ai-for-all-hackathon-2026-bootcamp.png",
+    title: "Building Sahai at True Tower",
+    tag: "AI FOR ALL",
+    caption: "Working on TravelLake, our district-level travel assistant for 55 Thai provinces.",
+    position: "50% 45%",
+  },
+  {
+    src: "/credentials/ai-for-all-hackathon-2026-finalists.png",
+    title: "Top 20 finalists",
+    tag: "AI FOR ALL",
+    caption: "Our team at the AI FOR ALL Hackathon 2026 First Pitch.",
+    position: "50% 42%",
+  },
 ];

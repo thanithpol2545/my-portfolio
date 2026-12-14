@@ -13,6 +13,8 @@ const layout = [
   "md:col-span-2",
   "md:col-span-2",
   "md:col-span-4",
+  "md:col-span-6",
+  "md:col-span-6",
 ];
 
 export function GallerySection() {
@@ -31,7 +33,7 @@ export function GallerySection() {
               key={item.src}
               type="button"
               aria-haspopup="dialog"
-              onClick={() => setSelected(index)}
+              onClick={event => { event.currentTarget.focus({ preventScroll: true }); setSelected(index); }}
               className={`group relative cursor-pointer overflow-hidden rounded-xl bg-zinc-100 text-left ${layout[index] ?? ""}`}
             >
               <Image
@@ -39,7 +41,7 @@ export function GallerySection() {
                 alt=""
                 fill
                 sizes={index === 0 ? "(min-width: 1280px) 640px, (min-width: 768px) 48vw, 95vw" : "(min-width: 1280px) 410px, (min-width: 768px) 34vw, 48vw"}
-                className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]"
                 style={{ objectPosition: item.position }}
               />
               <div className="absolute inset-0 bg-linear-to-t from-zinc-950/90 via-transparent to-transparent" />

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Thai, Noto_Sans } from "next/font/google";
+import { Noto_Sans_Thai, Inter, Geist_Mono, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import "./base44.css";
+import "./portfolio-theme.css";
 
 const notoSansThai = Noto_Sans_Thai({
   subsets: ["thai", "latin"],
@@ -9,12 +11,9 @@ const notoSansThai = Noto_Sans_Thai({
   display: "swap",
 });
 
-const notoSans = Noto_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-noto-sans",
-  display: "swap",
-});
+const inter = Inter({ subsets: ["latin"], variable: "--inter" });
+const geist = Geist_Mono({ subsets: ["latin"], variable: "--geist" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--jetbrains" });
 
 export const metadata: Metadata = {
   title: "Thanithpol Thiramongkolchai — AI / Data / Full Stack",
@@ -30,8 +29,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${notoSansThai.variable} ${notoSans.variable} bg-white`}>
-      <body className="min-h-screen bg-white text-[#09090b] antialiased selection:bg-[#18181b] selection:text-white">
+    <html lang="en" className={`${notoSansThai.variable} ${inter.variable} ${geist.variable} ${jetbrains.variable}`}>
+      <body className="min-h-screen antialiased">
         {children}
       </body>
     </html>
