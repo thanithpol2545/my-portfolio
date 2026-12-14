@@ -201,7 +201,7 @@ const experiences = [
     period: "Oct – Dec 2025",
     role: "Business Development Associate",
     company: "Zeroboard (Thailand)",
-    logo: "/logos/zeroboard.svg",
+    logo: "/logos/zeroboard.png",
     bullets: [
       "Supported ESG and carbon accounting projects on a digital platform covering GHG Protocol Scope 1–3, CFO, and CFP",
       "Collected, structured, and analyzed client sustainability data for GHG/ESG reporting and disclosure",
