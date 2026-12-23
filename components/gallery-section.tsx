@@ -44,7 +44,7 @@ export function GallerySection() {
                 className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]"
                 style={{ objectPosition: item.position }}
               />
-              <div className="absolute inset-0 bg-linear-to-t from-zinc-950/90 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/90 via-transparent to-transparent" />
               <span aria-hidden="true" className="absolute right-2.5 top-2.5 rounded-full bg-black/55 p-2 text-white">
                 <Expand size={14} />
               </span>

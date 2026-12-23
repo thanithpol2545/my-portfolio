@@ -14,7 +14,7 @@ export function createStarField(canvas: HTMLCanvasElement, ctx: CanvasRenderingC
 
   const theme = getComputedStyle(document.documentElement);
   const ink = theme.getPropertyValue("--foreground");
-  const blue = theme.getPropertyValue("--primary");
+  const accent = theme.getPropertyValue("--primary");
   const transparent = "hsl(" + theme.getPropertyValue("--b44-primary") + " / 0)";
   const count = (area: number, min: number, max: number) =>
     Math.min(max, Math.max(min, Math.round(width * height / area)));
@@ -83,7 +83,7 @@ export function createStarField(canvas: HTMLCanvasElement, ctx: CanvasRenderingC
     for (let i = 0; i < nodes.length; i++) {
       const node = nodes[i];
       for (let j = i + 1; j < nodes.length; j++) link(node, nodes[j], 124, .22, ink);
-      if (pointer) link(node, pointer, 190, .55, blue);
+      if (pointer) link(node, pointer, 190, .55, accent);
       dot(node.x, node.y, node.radius, .3);
     }
 
@@ -104,7 +104,7 @@ export function createStarField(canvas: HTMLCanvasElement, ctx: CanvasRenderingC
     const tx = m.x - m.vx * m.length;
     const ty = m.y - m.vy * m.length;
     const trail = ctx.createLinearGradient(m.x, m.y, tx, ty);
-    trail.addColorStop(0, blue);
+    trail.addColorStop(0, accent);
     trail.addColorStop(1, transparent);
     ctx.globalAlpha = .8 * m.life;
     ctx.strokeStyle = trail;
@@ -113,6 +113,6 @@ export function createStarField(canvas: HTMLCanvasElement, ctx: CanvasRenderingC
     ctx.moveTo(m.x, m.y);
     ctx.lineTo(tx, ty);
     ctx.stroke();
-    dot(m.x, m.y, 1.7, .85 * m.life, blue);
+    dot(m.x, m.y, 1.7, .85 * m.life, accent);
   };
 }

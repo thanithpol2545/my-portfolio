@@ -71,7 +71,7 @@ export function HeroShowcase({ projectCount }: { projectCount: number }) {
       <dialog
         ref={diagramDialog}
         aria-labelledby="moon-walk-diagram-title"
-        className="portfolio-gallery-dialog editorial-evidence-dialog fixed inset-0 m-auto max-w-5xl overflow-auto rounded-xl border border-zinc-200 bg-white text-zinc-950 shadow-xl backdrop:bg-zinc-950/70"
+        className="portfolio-gallery-dialog editorial-evidence-dialog fixed inset-0 m-auto max-w-5xl overflow-auto rounded-xl border border-zinc-200 bg-white text-zinc-950 shadow-xl backdrop:bg-black/70"
         onClick={(event) => {
           if (event.target === event.currentTarget) diagramDialog.current?.close();
         }}

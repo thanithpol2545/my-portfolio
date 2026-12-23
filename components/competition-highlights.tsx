@@ -186,7 +186,7 @@ export function CompetitionHighlights() {
       <dialog
         ref={dialog}
         aria-labelledby="recognition-evidence-heading"
-        className="portfolio-gallery-dialog editorial-evidence-dialog fixed inset-0 m-auto max-w-5xl overflow-auto rounded-xl border border-zinc-300 bg-white text-zinc-950 shadow-xl backdrop:bg-zinc-950/75"
+        className="portfolio-gallery-dialog editorial-evidence-dialog fixed inset-0 m-auto max-w-5xl overflow-auto rounded-xl border border-zinc-300 bg-white text-zinc-950 shadow-xl backdrop:bg-black/75"
         onClose={dismissEvidence}
         onKeyDown={(event) => {
           if (!viewer || viewer.items.length < 2 || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;

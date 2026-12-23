@@ -46,7 +46,7 @@ export function PhotoViewer({
     <dialog
       ref={dialog}
       aria-label="Fieldwork photo viewer"
-      className="portfolio-gallery-dialog fixed inset-0 m-auto max-w-4xl overflow-auto rounded-xl border border-zinc-200 bg-white text-zinc-950 shadow-2xl backdrop:bg-zinc-950/80 backdrop:backdrop-blur-sm"
+      className="portfolio-gallery-dialog fixed inset-0 m-auto max-w-4xl overflow-auto rounded-xl border border-zinc-200 bg-white text-zinc-950 shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-sm"
       onClose={() => onSelect(null)}
       onClick={(event) => {
         if (event.target === event.currentTarget) dialog.current?.close();
@@ -66,7 +66,7 @@ export function PhotoViewer({
           </button>
         </div>
         <motion.div
-          className="relative h-[min(62dvh,38rem)] touch-pan-y bg-zinc-950"
+          className="relative h-[min(62dvh,38rem)] touch-pan-y bg-black"
           onPanEnd={(_, { offset }) => {
             if (Math.abs(offset.x) > 48 && Math.abs(offset.x) > Math.abs(offset.y)) step(offset.x < 0 ? 1 : -1);
           }}

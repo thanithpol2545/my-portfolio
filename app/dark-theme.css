@@ -1,0 +1,130 @@
+/* Astra's dark palette. The original light palette remains the default. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --b44-background: 0 5% 5%;
+  --b44-foreground: 0 6% 94%;
+  --b44-card: 0 5% 8%;
+  --b44-card-foreground: 0 6% 94%;
+  --b44-popover: 0 5% 8%;
+  --b44-popover-foreground: 0 6% 94%;
+  --b44-primary: 353 100% 66%;
+  --b44-primary-foreground: 0 10% 6%;
+  --b44-secondary: 355 10% 12%;
+  --b44-secondary-foreground: 0 6% 94%;
+  --b44-muted: 355 10% 12%;
+  --b44-muted-foreground: 0 6% 71%;
+  --b44-accent: 354 18% 15%;
+  --b44-accent-foreground: 0 6% 94%;
+  --b44-border: 354 12% 22%;
+  --b44-input: 354 12% 28%;
+  --b44-ring: 353 100% 66%;
+
+  /* Map neutral utilities to surfaces, borders and readable text. */
+  --color-zinc-50: #171416;
+  --color-zinc-100: #221a1c;
+  --color-zinc-200: #382b2e;
+  --color-zinc-300: #514045;
+  --color-zinc-400: #857478;
+  --color-zinc-600: #b8afb0;
+  --color-zinc-700: #d2cacc;
+  --color-zinc-900: #eee9ea;
+  --color-zinc-950: #f4eff0;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--border);
+  color: var(--primary);
+  background: var(--background);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--muted);
+  border-color: var(--primary);
+}
+
+@media (max-width: 1023px) {
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle { transition: background-color .2s, color .2s, border-color .2s; }
+}
+
+[data-theme="dark"] .editorial-action-solid,
+[data-theme="dark"] #contact .editorial-action {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+[data-theme="dark"] .editorial-action:hover,
+[data-theme="dark"] #contact .editorial-action:hover {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+[data-theme="dark"] #projects .editorial-project-index button[aria-pressed=true],
+[data-theme="dark"] header button[aria-expanded=true] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+[data-theme="dark"] .work-flow li span {
+  background: var(--muted);
+  color: var(--foreground);
+}
+[data-theme="dark"] .work-flow li:last-child span {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+[data-theme="dark"] .portfolio-gallery-dialog,
+[data-theme="dark"] .portfolio-gallery-dialog .bg-white {
+  background: var(--card);
+  color: var(--foreground);
+}
+[data-theme="dark"] .portfolio-gallery-dialog button:hover {
+  background: var(--muted);
+}
+[data-theme="dark"] #experience summary > div:has(img) {
+  background: #f5f3f3;
+}
+[data-theme="dark"] .editorial-timeline > li::before {
+  box-shadow: 0 0 0 4px var(--background);
+}
+[data-theme="dark"] #top footer {
+  background: var(--card);
+}
+[data-theme="dark"] #top footer > div {
+  color: var(--muted-foreground);
+}
+[data-theme="dark"] #top footer a:hover {
+  color: var(--primary);
+}
+[data-theme="dark"] .ticker > div {
+  color: var(--muted-foreground);
+}
+[data-theme="dark"] #projects select {
+  background: var(--card);
+}
+[data-theme="dark"] #top > a:focus {
+  background: var(--card);
+  color: var(--foreground);
+}
+[data-theme="dark"] #contact .border-zinc-600 {
+  border-color: var(--border);
+}
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--primary);
+}
+[data-theme="dark"] .editorial-disclosure summary:hover {
+  color: var(--primary);
+}

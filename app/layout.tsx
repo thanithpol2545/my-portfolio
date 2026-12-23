@@ -3,6 +3,7 @@ import { Noto_Sans_Thai, Inter, Geist_Mono, JetBrains_Mono } from "next/font/goo
 import "./globals.css";
 import "./base44.css";
 import "./portfolio-theme.css";
+import "./dark-theme.css";
 
 const notoSansThai = Noto_Sans_Thai({
   subsets: ["thai", "latin"],
@@ -29,7 +30,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${notoSansThai.variable} ${inter.variable} ${geist.variable} ${jetbrains.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${notoSansThai.variable} ${inter.variable} ${geist.variable} ${jetbrains.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: 'try { document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light"; } catch {}' }} />
+      </head>
       <body className="min-h-screen antialiased">
         {children}
       </body>

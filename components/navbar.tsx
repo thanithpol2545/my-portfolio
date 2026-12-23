@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, X, Github, ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { portfolioSections } from "@/lib/portfolio-sections";
 
 const sections = portfolioSections.slice(1);
@@ -124,6 +125,7 @@ export function Navbar() {
             )}
           </AnimatePresence>
         </div>
+        <ThemeToggle />
         <button
           ref={menuToggle}
           type="button"

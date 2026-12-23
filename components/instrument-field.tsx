@@ -78,6 +78,8 @@ export function InstrumentField() {
       updateScroll();
       sync();
     };
+    const themeObserver = new MutationObserver(resize);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     updateScroll();
     sync();
     window.addEventListener("resize", resize);
@@ -88,6 +90,7 @@ export function InstrumentField() {
     motion.addEventListener("change", resize);
     return () => {
       cancelAnimationFrame(frame);
+      themeObserver.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", move);
       window.removeEventListener("scroll", updateScroll);
